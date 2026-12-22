@@ -18,10 +18,41 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _index = 0;
+  String? _lastCelebratedStickerId;
+
+  void _checkStickerUnlock(ClockWiseController c) {
+    final unlocked = c.lastUnlockedSticker;
+    if (unlocked == null || unlocked.id == _lastCelebratedStickerId) return;
+    _lastCelebratedStickerId = unlocked.id;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Sticker unlocked: ${unlocked.emoji} ${unlocked.name}!'),
+          action: SnackBarAction(
+            label: 'Open',
+            onPressed: () {
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                builder: (_) => const StickerBookSheet(),
+              );
+            },
+          ),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+      c.clearLastUnlockedSticker();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.watch<ClockWiseController>();
+    _checkStickerUnlock(c);
     final pages = <Widget>[
       const LearnScreen(),
       const RoutinesScreen(),

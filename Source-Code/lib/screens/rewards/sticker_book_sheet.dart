@@ -25,6 +25,8 @@ class StickerBookSheet extends StatelessWidget {
                 children: [
                   Expanded(child: Text('Sticker Book', style: Theme.of(context).textTheme.headlineSmall)),
                   Text('${c.unlockedStickerCount}/${stickers.length} unlocked'),
+                  const SizedBox(width: 8),
+                  IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.close)),
                 ],
               ),
               const SizedBox(height: 8),
@@ -34,10 +36,10 @@ class StickerBookSheet extends StatelessWidget {
                 child: GridView.builder(
                   controller: scrollController,
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 180,
+                    maxCrossAxisExtent: 190,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    childAspectRatio: 0.9,
+                    childAspectRatio: 0.86,
                   ),
                   itemCount: stickers.length,
                   itemBuilder: (context, i) {
@@ -49,7 +51,10 @@ class StickerBookSheet extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(unlocked ? s.emoji : '🔒', style: const TextStyle(fontSize: 34)),
+                            Opacity(
+                              opacity: unlocked ? 1 : 0.35,
+                              child: Text(unlocked ? s.emoji : '🔒', style: const TextStyle(fontSize: 34)),
+                            ),
                             const SizedBox(height: 8),
                             Text(s.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleSmall),
                             const SizedBox(height: 6),
@@ -60,6 +65,13 @@ class StickerBookSheet extends StatelessWidget {
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                             ),
+                            if (unlocked && s.unlockedAt != null) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                'Earned ${s.unlockedAt!.month}/${s.unlockedAt!.day}',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
                           ],
                         ),
                       ),
