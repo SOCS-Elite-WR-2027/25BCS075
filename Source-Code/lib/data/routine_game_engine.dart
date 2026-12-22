@@ -1,0 +1,3 @@
+﻿class RoutineGameEngine {
+  const RoutineGameEngine();
+}

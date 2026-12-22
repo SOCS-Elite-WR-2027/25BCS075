@@ -1,20 +1,16 @@
-# Source-Code/
+﻿# ClockWise Kids (Source Code)
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+Flutter app source for **ClockWise Kids** (offline-first time-telling app for ages 5-9).
 
+## Run (when Flutter is installed)
 ```powershell
 cd Source-Code
 flutter pub get
 flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
+flutter test
+flutter analyze
 ```
 
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+## Notes
+- Project was scaffolded manually in this environment because Flutter SDK was not available on PATH.
+- Main app code is under `lib/`.

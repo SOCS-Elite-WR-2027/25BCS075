@@ -1,0 +1,3 @@
+﻿class ElapsedChallengeEngine {
+  const ElapsedChallengeEngine();
+}
