@@ -57,7 +57,7 @@ class _MainShellState extends State<MainShell> {
       const LearnScreen(),
       const RoutinesScreen(),
       const ChallengeScreen(),
-      const ParentsDashboardScreen(),
+      ParentsDashboardScreen(onCancelToChild: () => setState(() => _index = 0)),
     ];
 
     final subtitles = const [
