@@ -1,8 +1,17 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'app.dart';
+import 'state/clockwise_controller.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ClockWiseApp());
+  final controller = ClockWiseController();
+  await controller.load();
+  runApp(
+    ChangeNotifierProvider<ClockWiseController>.value(
+      value: controller,
+      child: const ClockWiseApp(),
+    ),
+  );
 }
