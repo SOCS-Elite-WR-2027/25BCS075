@@ -41,7 +41,7 @@ class ElapsedChallengeEngine {
         ? 'Start at ${start.format12h()}. Count forward ${_durationText(actualDelta)} to get ${end.format12h()}.'
         : 'Start at ${start.format12h()}. Count back ${_durationText(actualDelta)} to get ${end.format12h()}.';
     return ElapsedQuestion(
-      id: 'e-$difficultyish-$index-${start.totalMinutes}-$delta',
+      id: 'e-$index-${start.totalMinutes}-$delta',
       startTime: start,
       deltaMinutes: actualDelta,
       direction: direction,

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../state/clockwise_controller.dart';
@@ -110,7 +110,7 @@ class _ParentSettingsScreenState extends State<ParentSettingsScreen> {
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: settings.defaultDifficulty,
+                  initialValue: settings.defaultDifficulty,
                   decoration: const InputDecoration(labelText: 'Default difficulty'),
                   items: const [
                     DropdownMenuItem(value: 'easy', child: Text('Easy')),
@@ -130,7 +130,7 @@ class _ParentSettingsScreenState extends State<ParentSettingsScreen> {
                 Text('App Preferences', style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: settings.themeMode,
+                  initialValue: settings.themeMode,
                   decoration: const InputDecoration(labelText: 'Theme mode'),
                   items: const [
                     DropdownMenuItem(value: 'system', child: Text('System')),

@@ -1,9 +1,8 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart' hide DayPeriod;
 import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../data/routine_game_engine.dart';
-import '../../data/seed_routines.dart';
 import '../../models/routine_item.dart';
 import '../../models/skill_topic.dart';
 import '../../models/time_value.dart';
@@ -122,7 +121,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
               children: [
                 Text('Daily Routines', style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 8),
-                Text('Match clocks to everyday activities. Pick a time period and play a 5-question round.'),
+                const Text('Match clocks to everyday activities. Pick a time period and play a 5-question round.'),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8, runSpacing: 8,
@@ -168,7 +167,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.secondaryContainer.withOpacity(0.5),
+                color: Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(

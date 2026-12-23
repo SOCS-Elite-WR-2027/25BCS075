@@ -1,5 +1,4 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,6 +24,8 @@ void main() {
 
     final minuteHelpers = find.text('Minute numbers');
     expect(minuteHelpers, findsOneWidget);
+    await tester.ensureVisible(minuteHelpers);
+    await tester.pumpAndSettle();
     await tester.tap(minuteHelpers);
     await tester.pumpAndSettle();
     expect(c.settings.showMinuteHelpers, isFalse);

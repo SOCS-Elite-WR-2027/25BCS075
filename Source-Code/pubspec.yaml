@@ -13,6 +13,7 @@ dependencies:
   provider: ^6.1.2
   shared_preferences: ^2.3.3
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -20,5 +21,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/

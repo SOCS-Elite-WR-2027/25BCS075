@@ -1,7 +1,7 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../state/clockwise_controller.dart';
+import '../../state/clockwise_controller.dart';
 
 class StickerBookSheet extends StatelessWidget {
   const StickerBookSheet({super.key});

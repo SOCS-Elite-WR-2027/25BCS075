@@ -1,6 +1,6 @@
 ﻿import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/utils/clock_math.dart';
@@ -179,7 +179,7 @@ class _ClockPainter extends CustomPainter {
     var sweep = end - start;
     if (sweep <= 0) sweep += math.pi * 2;
     final paint = Paint()
-      ..color = (sectorColor ?? AppColors.afternoon).withOpacity(0.18)
+      ..color = (sectorColor ?? AppColors.afternoon).withValues(alpha: 0.18)
       ..style = PaintingStyle.fill;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius * 0.78),
@@ -200,7 +200,7 @@ class _ClockPainter extends CustomPainter {
       final p2 = Offset(center.dx + math.cos(angle) * outer, center.dy + math.sin(angle) * outer);
       final paint = Paint()
         ..color = (colorScheme.brightness == Brightness.dark ? AppColors.tickDark : AppColors.tick)
-            .withOpacity(isHour ? 1 : 0.7)
+            .withValues(alpha: isHour ? 1 : 0.7)
         ..strokeWidth = isHour ? 3 : 1.5
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(p1, p2, paint);
@@ -252,7 +252,7 @@ class _ClockPainter extends CustomPainter {
       angle: hourAngle,
       length: radius * 0.42,
       width: radius * 0.055,
-      color: activeHandIsHour ? AppColors.hourHand.withOpacity(1) : AppColors.hourHand,
+      color: activeHandIsHour ? AppColors.hourHand.withValues(alpha: 1) : AppColors.hourHand,
       glow: activeHandIsHour,
     );
     _drawHand(
@@ -261,7 +261,7 @@ class _ClockPainter extends CustomPainter {
       angle: minuteAngle,
       length: radius * 0.68,
       width: radius * 0.035,
-      color: activeHandIsMinute ? AppColors.minuteHand.withOpacity(1) : AppColors.minuteHand,
+      color: activeHandIsMinute ? AppColors.minuteHand.withValues(alpha: 1) : AppColors.minuteHand,
       glow: activeHandIsMinute,
     );
   }
@@ -270,7 +270,7 @@ class _ClockPainter extends CustomPainter {
     final end = Offset(center.dx + math.cos(angle) * length, center.dy + math.sin(angle) * length);
     if (glow) {
       final glowPaint = Paint()
-        ..color = color.withOpacity(0.25)
+        ..color = color.withValues(alpha: 0.25)
         ..strokeWidth = width + 8
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(center, end, glowPaint);

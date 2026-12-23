@@ -1,0 +1,35 @@
+{
+    "name": "ClockWise Kids",
+    "short_name": "ClockWise",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFFDF8",
+    "theme_color": "#2F6FED",
+    "description": "An interactive, offline-first time-telling app for children ages 5–9.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

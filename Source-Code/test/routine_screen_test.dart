@@ -1,5 +1,4 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,6 +25,8 @@ void main() {
     // Tap first available option card by tapping a digital time text in options area.
     // The prompt area also has no digital time; options do.
     final option = find.textContaining(':').first;
+    await tester.ensureVisible(option);
+    await tester.pumpAndSettle();
     await tester.tap(option);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 950));

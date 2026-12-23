@@ -1,6 +1,7 @@
 ﻿import 'dart:math' as math;
+import 'dart:ui' show Offset;
 
-import '../models/time_value.dart';
+import '../../models/time_value.dart';
 
 class ClockMath {
   static const double twoPi = math.pi * 2;
@@ -45,8 +46,7 @@ class ClockMath {
     if (adjustHourHand) {
       var normalized = (radians + math.pi / 2) % twoPi;
       if (normalized < 0) normalized += twoPi;
-      var hour12 = (normalized / twoPi) * 12.0;
-      hour12 = hour12.round() % 12;
+      var hour12 = ((normalized / twoPi) * 12.0).round() % 12;
       if (hour12 == 0) hour12 = 12;
       // Preserve AM/PM based on current hour.
       final isPm = current.hour >= 12;
